@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 import {
-  fetchConDNSPersonalizado,
+  obtenerHtml,
   normalizarNombreAnime,
   obtenerDeCache,
   guardarEnCache,
@@ -38,8 +38,7 @@ async function buscarAnimeJKanime(nombreAnime: string): Promise<AnimeResult[]> {
     const nombreNormalizado = normalizarNombreAnime(nombreAnime);
     const url = `https://jkanime.net/buscar/${encodeURIComponent(nombreNormalizado)}`;
 
-    const response = await fetchConDNSPersonalizado(url);
-    const $ = cheerio.load(response.data);
+    const $ = cheerio.load(await obtenerHtml(url));
     const resultados: AnimeResult[] = [];
 
     $('.anime__item').each((i, elem) => {
@@ -80,8 +79,7 @@ async function buscarAnimeFlv(nombreAnime: string): Promise<AnimeResult[]> {
     const nombreNormalizado = normalizarNombreAnime(nombreAnime);
     const url = `https://www3.animeflv.net/browse?q=${encodeURIComponent(nombreNormalizado)}`;
 
-    const response = await fetchConDNSPersonalizado(url);
-    const $ = cheerio.load(response.data);
+    const $ = cheerio.load(await obtenerHtml(url));
     const resultados: AnimeResult[] = [];
 
     $('.ListAnimes li').each((i, elem) => {
@@ -297,8 +295,7 @@ export async function obtenerDetallesAnime(
       urlFinal = url.replace('animeflv.net', 'www3.animeflv.net');
     }
 
-    const response = await fetchConDNSPersonalizado(urlFinal);
-    const $ = cheerio.load(response.data);
+    const $ = cheerio.load(await obtenerHtml(urlFinal));
 
     const detalles: AnimeDetails = {
       titulo: '',
@@ -393,10 +390,7 @@ export async function obtenerUrlVideo(
   fuente: 'jkanime' | 'animeflv'
 ): Promise<VideoSource[]> {
   try {
-    const response = await fetchConDNSPersonalizado(urlCapitulo, {
-      headers: { Referer: urlCapitulo },
-    });
-    const $ = cheerio.load(response.data);
+    const $ = cheerio.load(await obtenerHtml(urlCapitulo, { Referer: urlCapitulo }));
     const videos: VideoSource[] = [];
 
     if (fuente === 'animeflv') {
