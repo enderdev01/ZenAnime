@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/Next.js_16-000000?style=flat&logo=next.js&logoColor=white" alt="Next.js">
   <img src="https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black" alt="React">
   <img src="https://img.shields.io/badge/Tailwind-06B6D4?style=flat&logo=tailwindcss&logoColor=white" alt="Tailwind">
-  <img src="https://img.shields.io/badge/Deploy-Vercel-000000?style=flat&logo=vercel" alt="Vercel">
+  <img src="https://img.shields.io/badge/Deploy-Cloudflare-F38020?style=flat&logo=cloudflare&logoColor=white" alt="Cloudflare">
 </p>
 
 ---
@@ -26,24 +26,25 @@ Web para buscar y reproducir anime sin publicidad. El servidor hace **scraping e
 - **Detalle** del anime: sinopsis, puntaje, géneros y estudios.
 - **Reproducción** de episodios con lista de capítulos.
 - **Videos** extraídos por episodio.
-- Scraping server-side con resolución de DNS y manejo de redirecciones propios.
+- Scraping server-side con `fetch`.
 - Cache en memoria para no repetir peticiones.
 
 ## Uso local
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
+npm run dev:vinext      # http://localhost:3001
 ```
 
 ## Tecnologías
 
 | Capa | Stack |
 |------|-------|
-| Framework | Next.js 16 (App Router) |
+| Framework | Next.js 16 (App Router) sobre vinext |
+| Hosting | Cloudflare Workers |
 | UI | React 19 |
 | Estilos | Tailwind CSS |
-| Scraping | Cheerio + axios + `https`/`dns` de Node |
+| Scraping | Cheerio + `fetch` |
 | Metadatos | Jikan API (MyAnimeList) |
 
 ---
